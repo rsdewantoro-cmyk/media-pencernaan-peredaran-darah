@@ -1,0 +1,729 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pencernaan & Peredaran Darah</title>
+<meta name="description" content="Media pembelajaran interaktif IPA Kelas 8: Sistem Pencernaan dan Sistem Peredaran Darah">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<!-- Pustaka open-source dari GitHub (disajikan lewat CDN jsDelivr) -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.2/Sortable.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+<style>
+:root{
+  --bg:#fbf6ee; --paper:#ffffff; --ink:#2a2420; --muted:#6f655c; --line:#eadfce;
+  --cerna:#e8772e; --cerna-soft:#fde6d3; --cerna-deep:#a94c12;
+  --darah:#d63447; --darah-soft:#fbdde1; --darah-deep:#8f1d2c;
+  --vena:#3b6fd6; --vena-soft:#dde7fb;
+  --ok:#2f9e63; --ok-soft:#d9f2e5; --bad:#d63447; --bad-soft:#fbdde1;
+  --shadow:0 2px 0 rgba(42,36,32,.06), 0 8px 24px rgba(42,36,32,.07);
+  --r:18px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#1b1714; --paper:#25201c; --ink:#f3ebe1; --muted:#b5a99c; --line:#3a322b;
+    --cerna-soft:#4a2c17; --darah-soft:#4a1d24; --vena-soft:#1f2c4a; --ok-soft:#173a29; --bad-soft:#4a1d24;
+    --shadow:0 2px 0 rgba(0,0,0,.2), 0 8px 24px rgba(0,0,0,.3);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#1b1714; --paper:#25201c; --ink:#f3ebe1; --muted:#b5a99c; --line:#3a322b;
+  --cerna-soft:#4a2c17; --darah-soft:#4a1d24; --vena-soft:#1f2c4a; --ok-soft:#173a29; --bad-soft:#4a1d24;
+  --shadow:0 2px 0 rgba(0,0,0,.2), 0 8px 24px rgba(0,0,0,.3);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Nunito,system-ui,sans-serif}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.15;margin:0 0 .4em}
+h2{font-size:clamp(1.6rem,3.5vw,2.2rem)}
+h3{font-size:1.2rem}
+p{margin:.3em 0 .8em}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+
+/* top bar */
+header.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:12px;height:60px}
+.brand{font-family:"Baloo 2";font-weight:800;font-size:1.1rem;white-space:nowrap}
+.brand span{color:var(--cerna)} .brand b{color:var(--darah)}
+nav.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs button{border:0;background:transparent;color:var(--muted);padding:7px 12px;border-radius:999px;font-weight:700;white-space:nowrap;font-size:.92rem}
+nav.tabs button.on{background:var(--ink);color:var(--bg)}
+nav.tabs button .ck{color:var(--ok);margin-left:4px}
+.theme-btn{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;width:36px;height:36px;flex:none}
+.progress{height:4px;background:var(--line)} .progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cerna),var(--darah));transition:width .4s}
+
+section.page{display:none;padding:28px 0 60px}
+section.page.on{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.eyebrow{font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:.75rem;color:var(--muted)}
+.lead{color:var(--muted);max-width:68ch;font-size:1.05rem}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:20px}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-weight:800;font-size:.78rem}
+.pc{background:var(--cerna-soft);color:var(--cerna-deep)}
+.pd{background:var(--darah-soft);color:var(--darah-deep)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .pc{color:#ffc293}:root:not([data-theme="light"]) .pd{color:#ffa9b3}}
+:root[data-theme="dark"] .pc{color:#ffc293} :root[data-theme="dark"] .pd{color:#ffa9b3}
+.btn{border:0;border-radius:12px;padding:10px 16px;font-weight:800;background:var(--ink);color:var(--bg);transition:transform .1s}
+.btn:active{transform:scale(.97)}
+.btn.c{background:var(--cerna);color:#fff}.btn.d{background:var(--darah);color:#fff}.btn.v{background:var(--vena);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn.sel{outline:3px solid var(--ink);outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.note{border-left:5px solid var(--cerna);background:var(--cerna-soft);padding:12px 16px;border-radius:10px;margin:14px 0}
+.note.d{border-color:var(--darah);background:var(--darah-soft)}
+.next{margin-top:28px;display:flex;justify-content:flex-end}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:center;padding:20px 0}
+.hero h1{font-size:clamp(2.2rem,6vw,3.8rem)}
+.hero h1 .a{color:var(--cerna)} .hero h1 .b{color:var(--darah)}
+.goal{display:flex;gap:12px;align-items:flex-start}
+.goal .n{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-weight:800;color:#fff}
+.map-pick{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.map-pick button{text-align:left;border:2px solid var(--line);background:var(--paper);border-radius:var(--r);padding:16px;color:var(--ink)}
+.map-pick button:hover{border-color:var(--ink)}
+@media (max-width:760px){.hero{grid-template-columns:1fr}.map-pick{grid-template-columns:1fr}}
+
+/* explorer */
+.explore{display:grid;grid-template-columns:minmax(260px,420px) 1fr;gap:20px;align-items:start}
+@media (max-width:760px){.explore{grid-template-columns:1fr}}
+svg .org{cursor:pointer;transition:filter .2s,opacity .2s}
+svg .org:hover{filter:brightness(1.08) drop-shadow(0 0 6px rgba(0,0,0,.25))}
+svg .org.dim{opacity:.35}
+svg .org.hl{filter:drop-shadow(0 0 10px #ffd34d)}
+svg text{font-family:Nunito,sans-serif;font-weight:800;pointer-events:none}
+.info h3{display:flex;gap:8px;align-items:center}
+.info .latin{color:var(--muted);font-weight:700;font-style:italic}
+.info ul{padding-left:20px;margin:.3em 0}
+.stage{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.stage span{padding:4px 10px;border-radius:999px;background:var(--line);font-weight:800;font-size:.8rem;color:var(--muted);transition:.3s}
+.stage span.on{background:var(--cerna);color:#fff}
+
+table.t{width:100%;border-collapse:collapse;font-size:.95rem}
+.t th,.t td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.t th{font-family:"Baloo 2";font-size:1rem}
+.tscroll{overflow-x:auto}
+
+/* enzyme lab */
+.lab{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:760px){.lab{grid-template-columns:1fr}}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choices button{border:2px solid var(--line);background:var(--paper);color:var(--ink);border-radius:12px;padding:8px 12px;font-weight:700}
+.choices button.sel{border-color:var(--cerna);background:var(--cerna-soft)}
+.tube{min-height:150px;display:grid;place-items:center;text-align:center;border:2px dashed var(--line);border-radius:var(--r);padding:16px}
+.eq{font-family:ui-monospace,Consolas,monospace;background:var(--bg);padding:8px 12px;border-radius:8px;display:inline-block;margin-top:6px;font-size:.92rem}
+
+/* sortable games */
+.bins{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:600px){.bins{grid-template-columns:1fr}}
+.bin{min-height:150px;border:2px dashed var(--line);border-radius:var(--r);padding:10px;display:flex;flex-direction:column;gap:8px}
+.bin h4{margin:0 0 4px;font-family:"Baloo 2"}
+.chip{background:var(--paper);border:2px solid var(--line);border-radius:12px;padding:9px 12px;font-weight:700;cursor:grab;user-select:none;touch-action:none}
+.chip.ok{border-color:var(--ok);background:var(--ok-soft)}
+.chip.no{border-color:var(--bad);background:var(--bad-soft)}
+.pool{display:flex;flex-wrap:wrap;gap:8px;min-height:56px;padding:10px;border-radius:var(--r);background:var(--line)}
+.order{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px;counter-reset:o}
+.order li{counter-increment:o;display:flex;align-items:center;gap:10px}
+.order li::before{content:counter(o);width:28px;height:28px;border-radius:8px;background:var(--cerna);color:#fff;display:grid;place-items:center;font-weight:800;flex:none}
+.sortable-ghost{opacity:.4}
+.result{font-weight:800;margin-top:10px;min-height:1.6em}
+
+/* flip cards */
+.flip{perspective:900px;height:170px;cursor:pointer}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .55s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;backface-visibility:hidden;border-radius:var(--r);padding:16px;display:flex;flex-direction:column;justify-content:center;border:1px solid var(--line);box-shadow:var(--shadow)}
+.flip .f{background:var(--paper)}
+.flip .b{transform:rotateY(180deg);color:#fff}
+.flip .f .q{font-size:.8rem;color:var(--muted);font-weight:800}
+
+/* heart */
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.9rem;font-weight:700}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:5px}
+.compo{display:flex;gap:12px;align-items:flex-start}
+.compo svg{flex:none}
+.bar{display:flex;height:36px;border-radius:10px;overflow:hidden;font-weight:800;font-size:.8rem;color:#fff;margin:8px 0 4px}
+.bar div{display:grid;place-items:center}
+
+/* blood type */
+.bt{display:flex;gap:8px;flex-wrap:wrap}
+.bt button{width:58px;height:58px;border-radius:50%;border:3px solid var(--line);background:var(--paper);color:var(--ink);font-family:"Baloo 2";font-weight:800;font-size:1.3rem}
+.bt button.sel{border-color:var(--darah);background:var(--darah);color:#fff}
+.transfusion{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;text-align:center}
+.verdict{padding:14px;border-radius:14px;font-weight:700;margin-top:12px}
+.verdict.ok{background:var(--ok-soft)} .verdict.no{background:var(--bad-soft)}
+
+/* quiz */
+.q-opts{display:grid;gap:10px;margin-top:12px}
+.q-opts button{text-align:left;border:2px solid var(--line);background:var(--paper);color:var(--ink);border-radius:14px;padding:12px 14px;font-weight:700}
+.q-opts button:hover:not(:disabled){border-color:var(--ink)}
+.q-opts button.ok{border-color:var(--ok);background:var(--ok-soft)}
+.q-opts button.no{border-color:var(--bad);background:var(--bad-soft)}
+.q-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.dots{display:flex;gap:4px;flex-wrap:wrap}
+.dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.dots i.ok{background:var(--ok)} .dots i.no{background:var(--bad)} .dots i.cur{outline:2px solid var(--ink)}
+.expl{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--bg);display:none}
+.score{font-family:"Baloo 2";font-size:4rem;font-weight:800;line-height:1}
+textarea{width:100%;min-height:90px;border:2px solid var(--line);border-radius:12px;padding:10px;font:inherit;background:var(--paper);color:var(--ink);resize:vertical}
+video{width:100%;border-radius:var(--r);background:#000;display:block}
+.vfail{display:none;padding:20px;border-radius:var(--r);background:var(--line);color:var(--muted);text-align:center}
+footer{border-top:1px solid var(--line);padding:20px 0;color:var(--muted);font-size:.85rem}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><span>Cerna</span>&<b>Darah</b></div>
+    <nav class="tabs" id="tabs"></nav>
+    <button class="theme-btn" id="themeBtn" title="Ganti tema terang/gelap" aria-label="Ganti tema">◐</button>
+  </div>
+  <div class="progress"><i id="prog"></i></div>
+</header>
+
+<main class="wrap">
+
+<!-- ============ BERANDA ============ -->
+<section class="page" id="beranda" data-title="Beranda">
+  <div class="hero">
+    <div>
+      <div class="eyebrow">IPA · Kelas 8 SMP · Kurikulum Merdeka</div>
+      <h1><span class="a">Sistem Pencernaan</span><br>& <span class="b">Peredaran Darah</span></h1>
+      <p class="lead">Mengenal organ, proses, dan cara menjaga kesehatan tubuh dari dalam. Klik, seret, dan jawab tantangan di setiap bagian.</p>
+      <div class="row" style="margin-top:16px">
+        <button class="btn c" data-go="cerna">Mulai belajar →</button>
+        <button class="btn ghost" data-go="kuis">Langsung kuis</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Tujuan Pembelajaran</h3>
+      <div class="grid" style="gap:12px">
+        <div class="goal"><div class="n" style="background:var(--cerna)">1</div><div>Menjelaskan organ dan fungsi sistem pencernaan beserta proses pencernaan mekanik dan kimiawi.</div></div>
+        <div class="goal"><div class="n" style="background:var(--cerna)">2</div><div>Mengidentifikasi enzim pencernaan dan gangguan yang umum terjadi pada sistem pencernaan.</div></div>
+        <div class="goal"><div class="n" style="background:var(--darah)">3</div><div>Menjelaskan struktur jantung, pembuluh darah, dan komponen darah.</div></div>
+        <div class="goal"><div class="n" style="background:var(--darah)">4</div><div>Menerapkan pola hidup sehat untuk menjaga kedua sistem.</div></div>
+      </div>
+    </div>
+  </div>
+  <h3 style="margin-top:20px">Peta Materi</h3>
+  <div class="map-pick">
+    <button data-go="cerna"><span class="pill pc">Bagian 1</span><h3 style="margin-top:8px">Sistem Pencernaan</h3>
+      <div style="color:var(--muted)">Organ & saluran · Mekanik & kimiawi · Enzim · Kelenjar tambahan · Gangguan · Tips sehat</div></button>
+    <button data-go="darah"><span class="pill pd">Bagian 2</span><h3 style="margin-top:8px">Sistem Peredaran Darah</h3>
+      <div style="color:var(--muted)">Komponen darah · Jantung · Pembuluh darah · Peredaran kecil & besar · Golongan darah · Gangguan</div></button>
+  </div>
+</section>
+
+<!-- ============ PENCERNAAN: JELAJAH ORGAN ============ -->
+<section class="page" id="cerna" data-title="Organ Pencernaan">
+  <div class="eyebrow">Bagian 1 · Sistem Pencernaan</div>
+  <h2>Jelajahi Saluran Pencernaan</h2>
+  <p class="lead">Sistem pencernaan menerima makanan, mengubahnya menjadi zat gizi yang bisa diserap, lalu membuang sisanya. Panjang saluran pencernaan sekitar <b>9 meter</b> dari mulut sampai anus. <b>Klik organ</b> pada gambar, atau tekan tombol untuk mengikuti perjalanan makanan.</p>
+  <div class="row" style="margin:10px 0 16px">
+    <button class="btn c" id="foodBtn">▶ Jalankan perjalanan makanan</button>
+    <button class="btn ghost" id="foodReset">Ulangi</button>
+  </div>
+  <div class="explore">
+    <div class="card" style="padding:10px">
+      <svg id="gutSvg" viewBox="0 0 400 600" role="img" aria-label="Diagram saluran pencernaan">
+        <!-- body silhouette -->
+        <path d="M200,10 C250,10 262,50 262,82 C262,120 240,140 232,150 C300,160 335,185 335,240 L335,560 C335,585 315,595 290,595 L110,595 C85,595 65,585 65,560 L65,240 C65,185 100,160 168,150 C160,140 138,120 138,82 C138,50 150,10 200,10 Z" fill="var(--line)" opacity=".6"/>
+        <!-- mulut -->
+        <g class="org" data-o="mulut"><ellipse cx="200" cy="105" rx="26" ry="11" fill="#d9534f"/><path d="M180,103 Q200,112 220,103" stroke="#fff" stroke-width="3" fill="none"/></g>
+        <!-- kelenjar ludah -->
+        <g class="org" data-o="ludah"><ellipse cx="160" cy="112" rx="12" ry="8" fill="#f3b562"/><ellipse cx="240" cy="112" rx="12" ry="8" fill="#f3b562"/></g>
+        <!-- kerongkongan -->
+        <g class="org" data-o="kerongkongan"><path d="M200,116 C200,170 202,210 218,252" stroke="#e98c6d" stroke-width="16" fill="none" stroke-linecap="round"/></g>
+        <!-- hati -->
+        <g class="org" data-o="hati"><path d="M105,255 C108,215 215,205 248,232 C232,258 205,276 165,292 C128,300 102,282 105,255 Z" fill="#8b3a3a"/></g>
+        <!-- kandung empedu -->
+        <g class="org" data-o="empedu"><ellipse cx="180" cy="296" rx="13" ry="9" fill="#5aa64b"/></g>
+        <!-- lambung -->
+        <g class="org" data-o="lambung"><path d="M214,252 C262,232 312,246 306,292 C300,332 252,336 236,314 C228,302 232,288 222,276 Z" fill="#f08a7e"/></g>
+        <!-- pankreas -->
+        <g class="org" data-o="pankreas"><path d="M212,330 C240,318 290,316 312,326 C300,340 250,344 214,342 Z" fill="#f6c36b"/></g>
+        <!-- usus besar -->
+        <g class="org" data-o="usus-besar"><path d="M140,480 L140,355 Q140,348 150,348 L280,348 Q290,348 290,358 L290,470 Q290,500 250,505 L218,508" stroke="#c98a5a" stroke-width="26" fill="none" stroke-linejoin="round" stroke-linecap="round"/></g>
+        <!-- usus halus -->
+        <g class="org" data-o="usus-halus"><path id="smallInt" d="M236,320 C210,330 196,352 200,372 C205,392 250,382 255,400 C260,418 175,410 172,428 C170,446 250,436 252,454 C254,472 180,466 176,480 C173,490 160,488 148,486" stroke="#f2a7a0" stroke-width="12" fill="none" stroke-linecap="round"/></g>
+        <!-- rektum & anus -->
+        <g class="org" data-o="anus"><path d="M218,508 L204,540" stroke="#a8683d" stroke-width="18" stroke-linecap="round"/><circle cx="202" cy="548" r="7" fill="#6b3d1e"/></g>
+        <!-- food path (invisible) -->
+        <path id="foodPath" d="M200,105 C200,170 202,210 218,252 C255,240 296,252 292,288 C288,312 255,318 236,320 C210,330 196,352 200,372 C205,392 250,382 255,400 C260,418 175,410 172,428 C170,446 250,436 252,454 C254,472 180,466 176,480 C170,490 150,488 140,480 L140,355 L285,350 L290,470 Q290,500 250,505 L218,508 L202,548" fill="none" stroke="none"/>
+        <circle id="bolus" r="9" fill="#ffd34d" stroke="#8a6200" stroke-width="2" cx="200" cy="105" opacity="0"/>
+        <g font-size="12" fill="var(--ink)">
+          <text x="268" y="105">Mulut</text><text x="40" y="200">Kerongkongan</text>
+          <text x="315" y="270">Lambung</text><text x="72" y="248">Hati</text>
+          <text x="318" y="335">Pankreas</text><text x="300" y="420">Usus besar</text>
+          <text x="186" y="445" font-size="11">Usus halus</text><text x="215" y="566">Anus</text>
+        </g>
+      </svg>
+    </div>
+    <div>
+      <div class="card info" id="gutInfo" aria-live="polite">
+        <h3>👆 Pilih salah satu organ</h3>
+        <p>Urutan saluran pencernaan: <b>Mulut → Kerongkongan → Lambung → Usus Halus → Usus Besar → Anus</b>.</p>
+        <p>Organ <b>hati, kandung empedu, pankreas, dan kelenjar ludah</b> adalah kelenjar pencernaan tambahan: tidak dilewati makanan, tetapi menghasilkan cairan yang membantu pencernaan kimiawi.</p>
+      </div>
+      <div class="card" style="margin-top:14px">
+        <div class="eyebrow">Wujud makanan</div>
+        <div class="stage" id="stage"><span>Makanan</span><span>Bolus</span><span>Kim (chyme)</span><span>Sari makanan diserap</span><span>Feses</span></div>
+        <div id="stageText" style="color:var(--muted)">Tekan “Jalankan perjalanan makanan”.</div>
+      </div>
+    </div>
+  </div>
+
+  <h3 style="margin-top:28px">4 Fungsi Utama Sistem Pencernaan</h3>
+  <div class="grid g4">
+    <div class="card"><span class="pill pc">1</span><h3 style="margin-top:6px">Ingesti</h3>Memasukkan makanan ke dalam mulut.</div>
+    <div class="card"><span class="pill pc">2</span><h3 style="margin-top:6px">Pencernaan</h3>Menghaluskan makanan secara mekanik & kimiawi.</div>
+    <div class="card"><span class="pill pc">3</span><h3 style="margin-top:6px">Absorpsi</h3>Menyerap sari makanan ke dalam darah.</div>
+    <div class="card"><span class="pill pc">4</span><h3 style="margin-top:6px">Defekasi</h3>Mengeluarkan sisa makanan yang tak tercerna.</div>
+  </div>
+
+  <h3 style="margin-top:28px">🎬 Video: Sistem Pencernaan</h3>
+  <video controls preload="metadata" src="video/pencernaan.mp4"></video>
+  <div class="vfail">Video hanya tersedia pada versi offline (folder <code>video/</code>).</div>
+  <div class="next"><button class="btn c" data-go="enzim">Lanjut: Mekanik vs Kimiawi →</button></div>
+</section>
+
+<!-- ============ MEKANIK, KIMIAWI, ENZIM ============ -->
+<section class="page" id="enzim" data-title="Enzim">
+  <div class="eyebrow">Bagian 1 · Sistem Pencernaan</div>
+  <h2>Pencernaan Mekanik vs Kimiawi</h2>
+  <div class="grid g2">
+    <div class="card"><h3>⚙️ Mekanik</h3><p>Proses fisik yang menghaluskan dan memperkecil ukuran makanan <b>tanpa mengubah susunan kimianya</b>.</p>
+      <ul><li>Mengunyah oleh gigi</li><li>Lambung meremas & mengaduk</li><li>Gerak peristaltik mendorong makanan</li></ul></div>
+    <div class="card"><h3>🧪 Kimiawi</h3><p>Penguraian molekul makanan kompleks menjadi molekul sederhana <b>dengan bantuan enzim</b>.</p>
+      <ul><li>Karbohidrat → glukosa</li><li>Protein → asam amino</li><li>Lemak → asam lemak + gliserol</li></ul></div>
+  </div>
+
+  <h3 style="margin-top:26px">🎯 Tantangan: Seret ke kotak yang tepat</h3>
+  <div class="pool" id="mkPool"></div>
+  <div class="bins" style="margin-top:12px">
+    <div class="bin" id="binMek"><h4>⚙️ Mekanik</h4></div>
+    <div class="bin" id="binKim"><h4>🧪 Kimiawi</h4></div>
+  </div>
+  <div class="row" style="margin-top:12px"><button class="btn c" id="mkCheck">Periksa</button><button class="btn ghost" id="mkReset">Acak ulang</button></div>
+  <div class="result" id="mkRes"></div>
+
+  <h2 style="margin-top:36px">🔬 Laboratorium Enzim</h2>
+  <p class="lead">Enzim adalah protein yang mempercepat reaksi kimia dan bekerja <b>spesifik</b>: satu enzim hanya untuk satu jenis zat. Pilih satu zat makanan dan satu enzim, lalu campurkan.</p>
+  <div class="lab">
+    <div class="card">
+      <div class="eyebrow">1. Zat makanan (substrat)</div>
+      <div class="choices" id="subs"></div>
+      <div class="eyebrow" style="margin-top:14px">2. Enzim</div>
+      <div class="choices" id="enzs"></div>
+      <div class="row" style="margin-top:14px"><button class="btn c" id="mix">🧪 Campurkan</button></div>
+    </div>
+    <div class="card tube" id="tube"><div style="color:var(--muted)">Hasil reaksi akan muncul di sini.</div></div>
+  </div>
+
+  <h3 style="margin-top:26px">Ringkasan Enzim Pencernaan</h3>
+  <div class="card tscroll" style="padding:6px 10px">
+    <table class="t">
+      <tr><th>Enzim</th><th>Dihasilkan oleh</th><th>Mengubah</th><th>Menjadi</th></tr>
+      <tr><td>Ptialin (amilase)</td><td>Kelenjar ludah</td><td>Amilum</td><td>Maltosa</td></tr>
+      <tr><td>Pepsin</td><td>Lambung</td><td>Protein</td><td>Pepton</td></tr>
+      <tr><td>Renin</td><td>Lambung</td><td>Kaseinogen (protein susu)</td><td>Kasein</td></tr>
+      <tr><td>Amilase</td><td>Pankreas</td><td>Amilum</td><td>Maltosa</td></tr>
+      <tr><td>Tripsin</td><td>Pankreas</td><td>Protein / pepton</td><td>Asam amino</td></tr>
+      <tr><td>Lipase</td><td>Pankreas</td><td>Lemak</td><td>Asam lemak + gliserol</td></tr>
+    </table>
+  </div>
+  <div class="note"><b>Ingat:</b> Empedu (dari hati, disimpan di kandung empedu) <b>bukan enzim</b>. Empedu mengemulsikan lemak agar mudah dicerna lipase. Semua enzim pencernaan mengkatalisis reaksi <b>hidrolisis</b> (penguraian dengan air).</div>
+  <div class="next"><button class="btn c" data-go="gangguan">Lanjut: Gangguan & Kesehatan →</button></div>
+</section>
+
+<!-- ============ GANGGUAN ============ -->
+<section class="page" id="gangguan" data-title="Gangguan">
+  <div class="eyebrow">Bagian 1 & 2 · Gangguan dan Kesehatan</div>
+  <h2>Kenali Gangguannya</h2>
+  <p class="lead">Baca petunjuknya, tebak dalam hati, lalu <b>klik kartu</b> untuk membalik jawabannya.</p>
+  <div class="row" style="margin-bottom:14px" id="gFilter">
+    <button class="btn sel" data-f="all">Semua</button>
+    <button class="btn c" data-f="c">Pencernaan</button>
+    <button class="btn d" data-f="d">Peredaran darah</button>
+  </div>
+  <div class="grid g3" id="flipGrid"></div>
+
+  <h3 style="margin-top:30px">Tips Menjaga Kesehatan</h3>
+  <div class="grid g2">
+    <div class="card"><span class="pill pc">Pencernaan</span>
+      <ul><li>Makan bergizi seimbang & kaya serat</li><li>Minum air putih cukup</li><li>Kunyah makanan hingga halus</li><li>Cuci tangan sebelum makan</li><li>Olahraga teratur</li><li>Kelola stres & istirahat cukup</li></ul></div>
+    <div class="card"><span class="pill pd">Peredaran darah</span>
+      <ul><li>Olahraga minimal 30 menit per hari</li><li>Kurangi lemak jenuh & garam, perbanyak sayur buah</li><li>Hindari rokok</li><li>Kelola stres & istirahat cukup</li><li>Periksa tekanan darah berkala</li><li>Minum air putih cukup</li></ul></div>
+  </div>
+  <div class="next"><button class="btn d" data-go="darah">Lanjut: Sistem Peredaran Darah →</button></div>
+</section>
+
+<!-- ============ PEREDARAN DARAH ============ -->
+<section class="page" id="darah" data-title="Jantung & Peredaran">
+  <div class="eyebrow">Bagian 2 · Sistem Peredaran Darah</div>
+  <h2>Jantung dan Peredaran Darah Ganda</h2>
+  <p class="lead">Sistem peredaran darah terdiri atas <b>jantung</b> (pemompa), <b>pembuluh darah</b> (saluran), dan <b>darah</b> (pengangkut). Manusia memiliki peredaran darah <b>ganda dan tertutup</b>: darah melewati jantung dua kali dalam satu siklus dan selalu berada di dalam pembuluh.</p>
+  <div class="row" style="margin:10px 0 14px">
+    <button class="btn v" data-circ="kecil">Peredaran kecil</button>
+    <button class="btn d" data-circ="besar">Peredaran besar</button>
+    <button class="btn" data-circ="ganda">Keduanya</button>
+    <button class="btn ghost" id="beatBtn">💓 Detak: 75/menit</button>
+  </div>
+  <div class="explore">
+    <div class="card" style="padding:10px">
+      <svg id="heartSvg" viewBox="0 0 520 440" role="img" aria-label="Diagram jantung dan peredaran darah">
+        <!-- lungs -->
+        <g class="org" data-h="paru"><rect x="150" y="18" width="220" height="62" rx="28" fill="#f4a9b8"/><text x="260" y="55" text-anchor="middle" font-size="15" fill="#5a1d2a">Paru-paru</text></g>
+        <!-- body -->
+        <g class="org" data-h="tubuh"><rect x="150" y="372" width="220" height="50" rx="22" fill="#c9b8a6"/><text x="260" y="402" text-anchor="middle" font-size="15" fill="#3b2e22">Seluruh tubuh</text></g>
+        <!-- vessels -->
+        <path id="pSmallOut" d="M150,300 L105,300 L105,50 L150,50" stroke="var(--vena)" stroke-width="10" fill="none" stroke-linejoin="round" opacity=".55"/>
+        <path id="pSmallIn" d="M370,50 L415,50 L415,190 L372,190" stroke="var(--darah)" stroke-width="10" fill="none" stroke-linejoin="round" opacity=".55"/>
+        <path id="pBigOut" d="M372,300 L455,300 L455,397 L370,397" stroke="var(--darah)" stroke-width="12" fill="none" stroke-linejoin="round" opacity=".55"/>
+        <path id="pBigIn" d="M150,397 L65,397 L65,190 L150,190" stroke="var(--vena)" stroke-width="12" fill="none" stroke-linejoin="round" opacity=".55"/>
+        <g id="heartBody">
+          <g class="org" data-h="SKa"><rect x="150" y="145" width="108" height="85" rx="20" fill="#8fb0ec" stroke="#fff" stroke-width="3"/><text x="204" y="185" text-anchor="middle" font-size="13" fill="#10275a">Serambi</text><text x="204" y="201" text-anchor="middle" font-size="13" fill="#10275a">Kanan</text></g>
+          <g class="org" data-h="SKi"><rect x="262" y="145" width="108" height="85" rx="20" fill="#f19aa5" stroke="#fff" stroke-width="3"/><text x="316" y="185" text-anchor="middle" font-size="13" fill="#5a1220">Serambi</text><text x="316" y="201" text-anchor="middle" font-size="13" fill="#5a1220">Kiri</text></g>
+          <g class="org" data-h="BKa"><path d="M150,234 L258,234 L258,350 C220,350 160,330 150,290 Z" fill="#5d86d9" stroke="#fff" stroke-width="3"/><text x="210" y="285" text-anchor="middle" font-size="13" fill="#fff">Bilik</text><text x="210" y="301" text-anchor="middle" font-size="13" fill="#fff">Kanan</text></g>
+          <g class="org" data-h="BKi"><path d="M262,234 L370,234 L370,290 C360,335 300,358 262,360 Z" fill="#d63447" stroke="#7a1020" stroke-width="7"/><text x="316" y="285" text-anchor="middle" font-size="13" fill="#fff">Bilik</text><text x="316" y="301" text-anchor="middle" font-size="13" fill="#fff">Kiri</text></g>
+        </g>
+        <g id="flowDots"></g>
+      </svg>
+      <div class="legend" style="padding:4px 8px 8px"><span><i style="background:var(--darah)"></i>Kaya O₂</span><span><i style="background:var(--vena)"></i>Kaya CO₂</span><span style="color:var(--muted)">Dinding bilik kiri paling tebal</span></div>
+    </div>
+    <div>
+      <div class="card info" id="heartInfo" aria-live="polite">
+        <h3>👆 Klik ruang jantung atau pilih jenis peredaran</h3>
+        <p>Jantung sebesar kepalan tangan, terletak di rongga dada agak ke kiri, dan memiliki <b>4 ruang</b>. Katup jantung mencegah darah mengalir berbalik arah.</p>
+        <p>Detak jantung normal anak & remaja saat istirahat: <b>60–100 kali per menit</b>.</p>
+      </div>
+      <div class="grid g2" style="margin-top:14px">
+        <div class="card" style="border-top:5px solid var(--vena)"><span class="pill" style="background:var(--vena-soft);color:var(--vena)">Kecil (pulmonal)</span>
+          <p style="margin-top:8px"><b>Bilik kanan → paru-paru → serambi kiri</b></p><small>Pertukaran CO₂ dengan O₂ terjadi di paru-paru.</small></div>
+        <div class="card" style="border-top:5px solid var(--darah)"><span class="pill pd">Besar (sistemik)</span>
+          <p style="margin-top:8px"><b>Bilik kiri → seluruh tubuh → serambi kanan</b></p><small>Mengedarkan O₂ & sari makanan, membawa kembali CO₂ & zat sisa.</small></div>
+      </div>
+    </div>
+  </div>
+
+  <h3 style="margin-top:28px">🎯 Tantangan: Susun urutan peredaran darah besar</h3>
+  <p style="color:var(--muted)">Seret untuk mengurutkan, dimulai dari ruang jantung yang memompa darah ke seluruh tubuh.</p>
+  <ul class="order" id="circOrder"></ul>
+  <div class="row" style="margin-top:12px"><button class="btn d" id="circCheck">Periksa</button><button class="btn ghost" id="circReset">Acak ulang</button></div>
+  <div class="result" id="circRes"></div>
+
+  <h3 style="margin-top:28px">🎬 Video: Sistem Peredaran Darah</h3>
+  <video controls preload="metadata" src="video/peredaran-darah.mp4"></video>
+  <div class="vfail">Video hanya tersedia pada versi offline (folder <code>video/</code>).</div>
+  <div class="next"><button class="btn d" data-go="komponen">Lanjut: Darah & Pembuluh →</button></div>
+</section>
+
+<!-- ============ DARAH, PEMBULUH, GOLONGAN ============ -->
+<section class="page" id="komponen" data-title="Darah & Golongan">
+  <div class="eyebrow">Bagian 2 · Sistem Peredaran Darah</div>
+  <h2>Komponen Darah</h2>
+  <div class="card">
+    <div class="eyebrow">Perbandingan volume darah</div>
+    <div class="bar"><div style="width:55%;background:#e9b949;color:#4a3500">Plasma ±55%</div><div style="width:45%;background:var(--darah)">Sel & keping darah ±45%</div></div>
+  </div>
+  <div class="grid g4" style="margin-top:14px">
+    <div class="card compo"><svg width="46" height="46" viewBox="0 0 46 46"><rect x="6" y="10" width="34" height="30" rx="8" fill="#e9b949"/></svg><div><h3>Plasma</h3>Cairan pengangkut sari makanan, hormon, dan zat sisa.</div></div>
+    <div class="card compo"><svg width="46" height="46" viewBox="0 0 46 46"><ellipse cx="23" cy="23" rx="20" ry="17" fill="#d63447"/><ellipse cx="23" cy="23" rx="9" ry="7" fill="#a8202f"/></svg><div><h3>Eritrosit</h3>Sel darah merah; mengandung <b>hemoglobin</b> pengikat oksigen.</div></div>
+    <div class="card compo"><svg width="46" height="46" viewBox="0 0 46 46"><circle cx="23" cy="23" r="19" fill="#eef0f6" stroke="#9aa3b8" stroke-width="2"/><path d="M14,20 q6,-8 12,0 q6,8 8,2" stroke="#6d4fb3" stroke-width="5" fill="none" stroke-linecap="round"/></svg><div><h3>Leukosit</h3>Sel darah putih; melawan kuman, menjaga kekebalan tubuh.</div></div>
+    <div class="card compo"><svg width="46" height="46" viewBox="0 0 46 46"><circle cx="14" cy="16" r="6" fill="#c98bb9"/><circle cx="30" cy="22" r="5" fill="#c98bb9"/><circle cx="18" cy="32" r="5" fill="#c98bb9"/></svg><div><h3>Trombosit</h3>Keping darah; berperan dalam <b>pembekuan darah</b> saat luka.</div></div>
+  </div>
+  <div class="note d"><b>Fakta:</b> dalam 1 mm³ darah ada sekitar <b>5 juta</b> sel darah merah, jauh lebih banyak dari sel darah putih (sekitar 8 ribu).</div>
+
+  <h2 style="margin-top:30px">Pembuluh Darah</h2>
+  <div class="card tscroll" style="padding:6px 10px">
+    <table class="t">
+      <tr><th></th><th style="color:var(--darah)">Arteri (nadi)</th><th style="color:var(--vena)">Vena (balik)</th><th>Kapiler</th></tr>
+      <tr><td><b>Arah aliran</b></td><td>Keluar dari jantung</td><td>Menuju jantung</td><td>Penghubung arteri & vena</td></tr>
+      <tr><td><b>Dinding</b></td><td>Tebal & elastis, denyut terasa</td><td>Tipis</td><td>Sangat tipis</td></tr>
+      <tr><td><b>Katup</b></td><td>Tidak ada</td><td>Ada di sepanjang pembuluh</td><td>Tidak ada</td></tr>
+      <tr><td><b>Catatan</b></td><td>Arteri terbesar: aorta</td><td>Katup mencegah darah berbalik</td><td>Tempat pertukaran O₂, CO₂ & sari makanan</td></tr>
+    </table>
+  </div>
+
+  <h3 style="margin-top:22px">🎯 Arteri, vena, atau kapiler?</h3>
+  <div class="pool" id="vsPool"></div>
+  <div class="bins" style="margin-top:12px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))">
+    <div class="bin" id="binA"><h4 style="color:var(--darah)">Arteri</h4></div>
+    <div class="bin" id="binV"><h4 style="color:var(--vena)">Vena</h4></div>
+    <div class="bin" id="binK"><h4>Kapiler</h4></div>
+  </div>
+  <div class="row" style="margin-top:12px"><button class="btn d" id="vsCheck">Periksa</button><button class="btn ghost" id="vsReset">Acak ulang</button></div>
+  <div class="result" id="vsRes"></div>
+
+  <h2 style="margin-top:34px">🩸 Simulasi Transfusi Darah (Sistem ABO)</h2>
+  <p class="lead">Golongan darah ditentukan oleh <b>antigen</b> pada permukaan eritrosit dan <b>antibodi</b> dalam plasma. Pilih golongan pendonor dan penerima.</p>
+  <div class="card">
+    <div class="transfusion">
+      <div><div class="eyebrow">Pendonor</div><div class="bt" id="donor" style="justify-content:center"></div></div>
+      <div style="font-size:2rem">➜</div>
+      <div><div class="eyebrow">Penerima</div><div class="bt" id="recip" style="justify-content:center"></div></div>
+    </div>
+    <div class="verdict" id="verdict" style="display:none"></div>
+  </div>
+  <div class="card tscroll" style="padding:6px 10px;margin-top:14px">
+    <table class="t">
+      <tr><th>Golongan</th><th>Antigen di eritrosit</th><th>Antibodi di plasma</th><th>Keterangan</th></tr>
+      <tr><td><b>A</b></td><td>A</td><td>Anti-B</td><td>Menerima dari A & O</td></tr>
+      <tr><td><b>B</b></td><td>B</td><td>Anti-A</td><td>Menerima dari B & O</td></tr>
+      <tr><td><b>AB</b></td><td>A & B</td><td>Tidak ada</td><td>Resipien universal</td></tr>
+      <tr><td><b>O</b></td><td>Tidak ada</td><td>Anti-A & Anti-B</td><td>Donor universal</td></tr>
+    </table>
+  </div>
+  <div class="note d">Selain ABO, ada juga <b>faktor Rhesus (Rh+/Rh−)</b> yang penting diperhatikan saat transfusi darah maupun kehamilan.</div>
+  <div class="next"><button class="btn" data-go="kuis">Lanjut: Kuis →</button></div>
+</section>
+
+<!-- ============ KUIS ============ -->
+<section class="page" id="kuis" data-title="Kuis">
+  <div class="eyebrow">Evaluasi</div>
+  <h2>Kuis Pemahaman</h2>
+  <div class="card" id="quizBox"></div>
+</section>
+
+<!-- ============ REFLEKSI ============ -->
+<section class="page" id="refleksi" data-title="Refleksi">
+  <div class="eyebrow">Refleksi</div>
+  <h2>Yuk, Diskusi & Refleksi!</h2>
+  <p class="lead">Tulis jawabanmu. Jawaban tersimpan otomatis di perangkat ini.</p>
+  <div class="grid" id="refl"></div>
+  <div class="row" style="margin-top:14px"><button class="btn c" id="copyRefl">📋 Salin semua jawaban</button><span id="copyMsg" style="color:var(--ok);font-weight:800"></span></div>
+
+  <h3 style="margin-top:30px">Rangkuman: Perbandingan Dua Sistem</h3>
+  <div class="card tscroll" style="padding:6px 10px">
+    <table class="t">
+      <tr><th>Aspek</th><th style="color:var(--cerna)">Sistem Pencernaan</th><th style="color:var(--darah)">Sistem Peredaran Darah</th></tr>
+      <tr><td><b>Fungsi utama</b></td><td>Mengolah makanan menjadi sari makanan siap serap</td><td>Mengedarkan oksigen, sari makanan & zat sisa</td></tr>
+      <tr><td><b>Organ utama</b></td><td>Mulut, kerongkongan, lambung, usus halus, usus besar</td><td>Jantung, pembuluh darah, darah</td></tr>
+      <tr><td><b>Organ pendukung</b></td><td>Hati, pankreas, kandung empedu</td><td>Sumsum tulang (produksi sel darah)</td></tr>
+      <tr><td><b>Gangguan umum</b></td><td>Maag, diare, sembelit, tukak lambung</td><td>Anemia, hipertensi, jantung koroner</td></tr>
+      <tr><td><b>Menjaga kesehatan</b></td><td>Makan bergizi seimbang & berserat, cukup minum</td><td>Olahraga teratur & hindari rokok</td></tr>
+    </table>
+  </div>
+  <div class="card" style="margin-top:20px;text-align:center"><h2>Terima Kasih! 🎉</h2><p>Tetap jaga pola makan dan pola hidup sehat untuk sistem pencernaan dan peredaran darah yang optimal!</p></div>
+</section>
+</main>
+
+<footer><div class="wrap">IPA Kelas 8 SMP · Kurikulum Merdeka · Dibuat dengan pustaka open-source dari GitHub: GSAP, SortableJS, canvas-confetti. Video: Channel Biologi Asik.</div></footer>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const store={get(k,d){try{const v=localStorage.getItem('cd_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('cd_'+k,JSON.stringify(v))}catch(e){}}};
+if(window.gsap)gsap.ticker.lagSmoothing(0);
+const party=(o={})=>{if(window.confetti)confetti({particleCount:120,spread:75,origin:{y:.7},...o})};
+
+/* ---------- theme ---------- */
+(function(){const t=store.get('theme',null);if(t)document.documentElement.dataset.theme=t;
+$('#themeBtn').onclick=()=>{const dark=document.documentElement.dataset.theme?document.documentElement.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+const n=dark?'light':'dark';document.documentElement.dataset.theme=n;store.set('theme',n)}})();
+
+/* ---------- navigation ---------- */
+const pages=$$('section.page'); const visited=new Set(store.get('visited',[]));
+const tabs=$('#tabs');
+pages.forEach(p=>{const b=document.createElement('button');b.dataset.go=p.id;b.innerHTML=p.dataset.title+'<span class="ck"></span>';tabs.appendChild(b)});
+function go(id){
+  pages.forEach(p=>p.classList.toggle('on',p.id===id));
+  $$('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.go===id));
+  visited.add(id);store.set('visited',[...visited]);store.set('page',id);
+  $$('#tabs button').forEach(b=>b.querySelector('.ck').textContent=visited.has(b.dataset.go)&&b.dataset.go!==id?'✓':'');
+  $('#prog').style.width=(visited.size/pages.length*100)+'%';
+  const t=$('#tabs button.on');if(t)t.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});
+  scrollTo({top:0,behavior:'smooth'}); history.replaceState(null,'','#'+id);
+  if(id==='darah')startFlow(); else stopFlow();
+}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)go(g.dataset.go)});
+$$('video').forEach(v=>v.addEventListener('error',()=>{v.style.display='none';v.nextElementSibling.style.display='block'}));
+
+/* ---------- digestive explorer ---------- */
+const ORG={
+ mulut:{n:'Mulut',l:'Cavum oris',t:'c',d:'Gerbang awal pencernaan. Di sini terjadi pencernaan mekanik dan kimiawi tahap pertama.',li:['<b>Gigi</b>: seri memotong, taring merobek, geraham mengunyah & menghaluskan','<b>Lidah</b>: mengaduk makanan, mendorong ke kerongkongan, indra pengecap','Makanan yang sudah dikunyah membentuk <b>bolus</b>'],x:'Enzim ptialin bekerja optimal di lingkungan sedikit basa (pH mulut), berbeda dengan enzim lambung.'},
+ ludah:{n:'Kelenjar Ludah',l:'Glandula saliva',t:'k',d:'Menghasilkan air liur yang mengandung enzim <b>ptialin (amilase)</b>.',li:['Ptialin mengubah <b>amilum → maltosa</b>','Air liur membasahi makanan agar mudah ditelan']},
+ kerongkongan:{n:'Kerongkongan',l:'Esofagus',t:'c',d:'Saluran penghubung mulut dan lambung sepanjang ±25 cm.',li:['Bolus didorong turun oleh <b>gerak peristaltik</b> (gerak otot berirama)','Bukan karena gaya gravitasi, sehingga kita tetap bisa menelan sambil berbaring'],x:'Tidak terjadi pencernaan kimiawi di kerongkongan.'},
+ lambung:{n:'Lambung',l:'Ventrikulus',t:'c',d:'Kantong otot yang meremas & mencampur makanan dengan getah lambung. Bolus berubah menjadi bubur halus bernama <b>kim (chyme)</b>.',li:['<b>HCl</b>: membunuh kuman & mengaktifkan pepsinogen menjadi pepsin','<b>Pepsin</b>: protein → pepton','<b>Renin</b>: menggumpalkan protein susu (kasein)','<b>Lendir (mukus)</b>: melindungi dinding lambung dari asam']},
+ hati:{n:'Hati',l:'Hepar',t:'k',d:'Organ dalam terbesar (±1,5 kg). Menghasilkan <b>cairan empedu</b> untuk mengemulsikan lemak dan menetralkan racun dalam darah.',li:['Tidak dilewati makanan','Mampu beregenerasi meski sebagian jaringannya rusak']},
+ empedu:{n:'Kandung Empedu',l:'Vesica fellea',t:'k',d:'Menyimpan dan memekatkan cairan empedu sebelum disalurkan ke duodenum.',li:['Empedu <b>bukan enzim</b>','Empedu memecah lemak menjadi butiran kecil (emulsi) agar mudah dicerna lipase']},
+ pankreas:{n:'Pankreas',l:'Pancreas',t:'k',d:'Menghasilkan enzim yang dialirkan ke duodenum, serta hormon pengatur gula darah.',li:['<b>Amilase</b>: amilum → maltosa','<b>Tripsin</b>: protein/pepton → asam amino','<b>Lipase</b>: lemak → asam lemak + gliserol','Hormon <b>insulin & glukagon</b>']},
+ 'usus-halus':{n:'Usus Halus',l:'Intestinum tenue',t:'c',d:'Tempat utama pencernaan kimiawi dan penyerapan sari makanan. Panjangnya ±6–8 m.',li:['<b>Duodenum</b> (usus dua belas jari): menerima empedu & enzim pankreas','<b>Jejunum</b> (usus kosong): melanjutkan pencernaan kimiawi','<b>Ileum</b> (usus penyerapan): memiliki <b>vili (jonjot usus)</b> yang memperluas permukaan penyerapan']},
+ 'usus-besar':{n:'Usus Besar',l:'Intestinum crassum',t:'c',d:'Tahap akhir saluran pencernaan, panjang ±1,5 m tetapi diameternya lebih besar dari usus halus.',li:['Menyerap kembali <b>air dan mineral</b>','Bakteri <i>Escherichia coli</i> membusukkan sisa makanan & menghasilkan <b>vitamin K</b>','Sisa makanan dipadatkan menjadi <b>feses</b>']},
+ anus:{n:'Rektum & Anus',l:'Rectum & anus',t:'c',d:'Feses disimpan sementara di rektum lalu dikeluarkan melalui anus.',li:['Proses pengeluaran feses disebut <b>defekasi</b>']}
+};
+function showOrg(k){
+  const o=ORG[k];$$('#gutSvg .org').forEach(g=>g.classList.toggle('dim',g.dataset.o!==k));
+  $('#gutInfo').innerHTML=`<span class="pill ${o.t==='c'?'pc':'pd'}" style="${o.t==='k'?'background:#e7f3dc;color:#3d6b1f':''}">${o.t==='c'?'Saluran pencernaan':'Kelenjar pencernaan'}</span>
+  <h3 style="margin-top:8px">${o.n} <span class="latin">(${o.l})</span></h3><p>${o.d}</p><ul>${o.li.map(x=>`<li>${x}</li>`).join('')}</ul>${o.x?`<div class="note" style="margin-bottom:0"><b>Ingat:</b> ${o.x}</div>`:''}`;
+  if(window.gsap)gsap.from('#gutInfo',{y:10,opacity:0,duration:.3});
+}
+$$('#gutSvg .org').forEach(g=>g.addEventListener('click',()=>showOrg(g.dataset.o)));
+
+const fp=$('#foodPath'),bolus=$('#bolus'),FL=fp.getTotalLength();
+const STAGES=[[0,'mulut',0,'Makanan dikunyah gigi dan dicampur air liur (ptialin) → menjadi bolus.'],[.03,'kerongkongan',1,'Bolus didorong ke bawah oleh gerak peristaltik.'],[.16,'lambung',2,'Lambung meremas bolus dan mencampurnya dengan HCl & pepsin → menjadi kim.'],[.30,'usus-halus',3,'Di usus halus, enzim pankreas & empedu menuntaskan pencernaan; sari makanan diserap vili ke darah.'],[.66,'usus-besar',4,'Air & mineral diserap kembali, bakteri E. coli membusukkan sisa → feses.'],[.95,'anus',4,'Feses dikeluarkan melalui anus (defekasi). Perjalanan selesai! 🎉']];
+let foodTl=null;
+function setStage(p){let s=STAGES[0];for(const x of STAGES)if(p>=x[0])s=x;
+  $$('#gutSvg .org').forEach(g=>{g.classList.toggle('hl',g.dataset.o===s[1]);g.classList.remove('dim')});
+  $$('#stage span').forEach((e,i)=>e.classList.toggle('on',i===s[2]));$('#stageText').textContent=s[3];
+  bolus.setAttribute('fill',['#ffd34d','#ffd34d','#f7c27a','#9fd36b','#8a5a2b'][s[2]]);}
+function placeBolus(p){const pt=fp.getPointAtLength(p*FL);bolus.setAttribute('cx',pt.x);bolus.setAttribute('cy',pt.y);setStage(p)}
+$('#foodBtn').onclick=()=>{if(!window.gsap)return;if(foodTl)foodTl.kill();const st={p:0};bolus.setAttribute('opacity',1);
+  foodTl=gsap.to(st,{p:1,duration:16,ease:'none',onUpdate:()=>placeBolus(st.p),onComplete:()=>{party({particleCount:60})}})};
+$('#foodReset').onclick=()=>{if(foodTl)foodTl.kill();bolus.setAttribute('opacity',0);$$('#gutSvg .org').forEach(g=>g.classList.remove('hl','dim'));$$('#stage span').forEach(e=>e.classList.remove('on'));$('#stageText').textContent='Tekan “Jalankan perjalanan makanan”.'};
+
+/* ---------- sorting helper ---------- */
+function sortGame(poolSel,binSels,items,checkBtn,resetBtn,resSel){
+  const pool=$(poolSel),bins=binSels.map(s=>$(s));
+  function deal(){$$('.chip',document).filter(c=>c.closest(poolSel)||bins.some(b=>b.contains(c))).forEach(c=>c.remove());
+    shuffle(items).forEach(([t,k])=>{const c=document.createElement('div');c.className='chip';c.textContent=t;c.dataset.k=k;pool.appendChild(c)});$(resSel).textContent=''}
+  if(window.Sortable){[pool,...bins].forEach(el=>new Sortable(el,{group:poolSel,animation:150,filter:'h4',draggable:'.chip',onAdd:()=>$$('.chip',el).forEach(c=>c.classList.remove('ok','no'))}))}
+  else{/* fallback: click to cycle */pool.parentElement.addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;const all=[pool,...bins];const i=all.findIndex(b=>b.contains(c));all[(i+1)%all.length].appendChild(c)})}
+  $(checkBtn).onclick=()=>{let ok=0;bins.forEach((b,i)=>$$('.chip',b).forEach(c=>{const g=c.dataset.k==String(i);c.classList.toggle('ok',g);c.classList.toggle('no',!g);if(g)ok++}));
+    const left=$$('.chip',pool).length,r=$(resSel);
+    if(ok===items.length){r.innerHTML='<span style="color:var(--ok)">Sempurna! Semua tepat 🎉</span>';party()}
+    else r.innerHTML=`Benar ${ok} dari ${items.length}.`+(left?` Masih ada ${left} kartu belum ditempatkan.`:' Perbaiki kartu yang merah.')};
+  $(resetBtn).onclick=deal;deal();
+}
+sortGame('#mkPool',['#binMek','#binKim'],[['Gigi mengunyah makanan',0],['Gerak peristaltik di kerongkongan',0],['Lambung meremas & mengaduk',0],['Ptialin mengubah amilum menjadi maltosa',1],['Pepsin mengubah protein menjadi pepton',1],['Lipase mengubah lemak menjadi asam lemak + gliserol',1],['Tripsin mengubah pepton menjadi asam amino',1]],'#mkCheck','#mkReset','#mkRes');
+sortGame('#vsPool',['#binA','#binV','#binK'],[['Membawa darah keluar dari jantung',0],['Dindingnya tebal & elastis',0],['Contohnya aorta',0],['Membawa darah menuju jantung',1],['Punya katup di sepanjang pembuluh',1],['Dindingnya tipis, di kaki bisa terjadi varises',1],['Tempat pertukaran O₂ dan CO₂ dengan sel',2],['Dindingnya sangat tipis, menghubungkan arteri & vena',2]],'#vsCheck','#vsReset','#vsRes');
+
+/* ---------- enzyme lab ---------- */
+const SUBS={amilum:'🍚 Amilum (karbohidrat)',protein:'🥩 Protein',pepton:'🧩 Pepton',lemak:'🧈 Lemak',kasein:'🥛 Kaseinogen (protein susu)'};
+const ENZ={ptialin:['Ptialin','kelenjar ludah'],pepsin:['Pepsin','lambung'],renin:['Renin','lambung'],amilase:['Amilase','pankreas'],tripsin:['Tripsin','pankreas'],lipase:['Lipase','pankreas']};
+const RX={'amilum|ptialin':['Maltosa','Amilum + Air → Maltosa','(C₆H₁₀O₅)ₙ + n H₂O → n C₁₂H₂₂O₁₁','🍬'],
+ 'amilum|amilase':['Maltosa','Amilum + Air → Maltosa','(C₆H₁₀O₅)ₙ + n H₂O → n C₁₂H₂₂O₁₁','🍬'],
+ 'protein|pepsin':['Pepton','Protein + Air → Pepton (rantai lebih pendek)','R–CO–NH–R′ + H₂O → R–COOH + H₂N–R′','🧩'],
+ 'protein|tripsin':['Asam amino','Protein + Air → Asam amino','R–CO–NH–R′ + H₂O → R–COOH + H₂N–R′','🔹'],
+ 'pepton|tripsin':['Asam amino','Pepton + Air → Asam amino','R–CO–NH–R′ + H₂O → R–COOH + H₂N–R′','🔹'],
+ 'lemak|lipase':['Asam lemak + gliserol','Lemak (trigliserida) + Air → Gliserol + Asam lemak','C₃H₅(OOCR)₃ + 3H₂O → C₃H₅(OH)₃ + 3RCOOH','💧'],
+ 'kasein|renin':['Kasein (menggumpal)','Kaseinogen → Kasein (protein susu menggumpal)','Renin membantu protein susu lebih lama di lambung agar dicerna pepsin','🧀']};
+let sSel=null,eSel=null;
+function chooser(box,obj,cb){Object.entries(obj).forEach(([k,v])=>{const b=document.createElement('button');b.textContent=Array.isArray(v)?v[0]:v;b.onclick=()=>{$$('button',box).forEach(x=>x.classList.remove('sel'));b.classList.add('sel');cb(k)};box.appendChild(b)})}
+chooser($('#subs'),SUBS,k=>sSel=k);chooser($('#enzs'),ENZ,k=>eSel=k);
+$('#mix').onclick=()=>{const t=$('#tube');
+  if(!sSel||!eSel){t.innerHTML='<div>Pilih satu zat makanan <b>dan</b> satu enzim dulu.</div>';return}
+  const r=RX[sSel+'|'+eSel],e=ENZ[eSel];
+  if(r){t.innerHTML=`<div><div style="font-size:3rem">${r[3]}</div><h3 style="color:var(--ok)">Bereaksi! Hasil: ${r[0]}</h3><div>Enzim <b>${e[0]}</b> (dari ${e[1]}) mengkatalisis reaksi hidrolisis:</div><div class="eq">${r[1]}</div><br><div class="eq">${r[2]}</div></div>`;party({particleCount:50})}
+  else t.innerHTML=`<div><div style="font-size:3rem">🚫</div><h3 style="color:var(--bad)">Tidak bereaksi</h3><div>Enzim <b>${e[0]}</b> tidak dapat mengurai ${SUBS[sSel].replace(/^\S+\s/,'').toLowerCase()}. Ingat, enzim bekerja <b>spesifik</b>, seperti kunci dan gembok.</div></div>`;
+  if(window.gsap)gsap.from('#tube > div',{scale:.85,opacity:0,duration:.4,ease:'back.out(2)'})};
+
+/* ---------- disorders flip cards ---------- */
+const DIS=[['c','Gastritis (Maag)','Radang lambung akibat produksi asam lambung berlebih.','😣'],['c','Diare','Feses cair & BAB terlalu sering, umumnya akibat infeksi kuman atau makanan tidak higienis.','🚽'],['c','Konstipasi (Sembelit)','Sulit buang air besar karena kurang serat dan air minum.','🥦'],['c','Tukak Lambung','Luka pada dinding lambung akibat erosi asam lambung.','🩹'],['c','Apendisitis','Radang pada usus buntu (apendiks) yang dapat memerlukan operasi.','🏥'],['c','GERD','Asam lambung naik kembali ke kerongkongan, menimbulkan rasa panas di dada.','🔥'],
+ ['d','Anemia','Kekurangan sel darah merah atau hemoglobin sehingga tubuh mudah lemas & pucat.','🥱'],['d','Hipertensi','Tekanan darah tinggi yang meningkatkan risiko penyakit jantung & stroke.','📈'],['d','Jantung Koroner','Penyumbatan pembuluh darah jantung oleh plak lemak/kolesterol.','💔'],['d','Varises','Pembuluh vena melebar dan terlihat menonjol, umumnya di kaki.','🦵'],['d','Leukemia','Kanker sel darah putih yang tumbuh tidak terkendali.','🔬'],['d','Hemofilia','Kelainan darah sukar membeku, umumnya diturunkan secara genetik.','🧬']];
+const fg=$('#flipGrid');
+DIS.forEach(([t,n,d,i])=>{const c=document.createElement('div');c.className='flip';c.dataset.t=t;c.tabIndex=0;
+  c.innerHTML=`<div class="in"><div class="f"><span class="q">${t==='c'?'PENCERNAAN':'PEREDARAN DARAH'} · Gangguan apakah ini?</span><div style="margin-top:6px;font-weight:700">${d}</div></div><div class="b" style="background:${t==='c'?'var(--cerna)':'var(--darah)'}"><div style="font-size:2.2rem">${i}</div><h3 style="color:#fff;font-size:1.5rem">${n}</h3></div></div>`;
+  c.onclick=()=>c.classList.toggle('on');c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();c.click()}};fg.appendChild(c)});
+$$('#gFilter button').forEach(b=>b.onclick=()=>{$$('#gFilter button').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');$$('.flip').forEach(c=>c.style.display=b.dataset.f==='all'||c.dataset.t===b.dataset.f?'':'none')});
+
+/* ---------- heart & circulation ---------- */
+const HEART={SKa:['Serambi Kanan','Atrium dekster','Menerima darah kaya CO₂ dari seluruh tubuh melalui pembuluh vena (vena kava).'],
+ SKi:['Serambi Kiri','Atrium sinister','Menerima darah kaya O₂ dari paru-paru melalui vena paru-paru (pulmonalis).'],
+ BKa:['Bilik Kanan','Ventrikel dekster','Memompa darah kaya CO₂ ke paru-paru melalui arteri paru-paru. Awal peredaran darah kecil.'],
+ BKi:['Bilik Kiri','Ventrikel sinister','Memompa darah kaya O₂ ke seluruh tubuh melalui aorta. Dindingnya <b>paling tebal</b> karena harus memompa paling kuat. Awal peredaran darah besar.'],
+ paru:['Paru-paru','Pulmo','Tempat darah melepas CO₂ dan mengikat O₂ (pertukaran gas).'],
+ tubuh:['Seluruh Tubuh','Sel-sel tubuh','Di kapiler, darah memberikan O₂ & sari makanan ke sel, lalu mengambil CO₂ & zat sisa.']};
+$$('#heartSvg .org').forEach(g=>g.addEventListener('click',()=>{const h=HEART[g.dataset.h];$$('#heartSvg .org').forEach(x=>x.classList.toggle('hl',x===g));
+  $('#heartInfo').innerHTML=`<h3>${h[0]} <span class="latin">(${h[1]})</span></h3><p>${h[2]}</p>`;if(window.gsap)gsap.from('#heartInfo',{y:10,opacity:0,duration:.3})}));
+
+const P={so:$('#pSmallOut'),si:$('#pSmallIn'),bo:$('#pBigOut'),bi:$('#pBigIn')};
+const dotsG=$('#flowDots');let dots=[],flowRaf=null,mode='ganda',speed=1;
+function buildDots(){dotsG.innerHTML='';dots=[];
+  const use=mode==='kecil'?['so','si']:mode==='besar'?['bo','bi']:['so','si','bo','bi'];
+  Object.entries(P).forEach(([k,p])=>p.style.opacity=use.includes(k)?.9:.12);
+  use.forEach(k=>{const p=P[k],L=p.getTotalLength(),n=Math.round(L/40),col=(k==='so'||k==='bi')?'#3b6fd6':'#d63447';
+    for(let i=0;i<n;i++){const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('r',5);c.setAttribute('fill',col);c.setAttribute('stroke','#fff');c.setAttribute('stroke-width',1.5);dotsG.appendChild(c);dots.push({c,p,L,o:i/n})}})}
+let t0=performance.now();
+function frame(t){const s=(t-t0)/1000*0.09*speed;dots.forEach(d=>{const pt=d.p.getPointAtLength(((d.o+s)%1)*d.L);d.c.setAttribute('cx',pt.x);d.c.setAttribute('cy',pt.y)});flowRaf=requestAnimationFrame(frame)}
+let beatTw=null;
+function startFlow(){if(flowRaf)return;buildDots();flowRaf=requestAnimationFrame(frame);
+  if(window.gsap&&!beatTw)beatTw=gsap.to('#heartBody',{scale:1.04,transformOrigin:'260px 250px',duration:.4/speed,yoyo:true,repeat:-1,ease:'sine.inOut'})}
+function stopFlow(){if(flowRaf)cancelAnimationFrame(flowRaf);flowRaf=null;if(beatTw){beatTw.kill();beatTw=null;gsap.set('#heartBody',{scale:1})}}
+$$('[data-circ]').forEach(b=>b.onclick=()=>{mode=b.dataset.circ;buildDots();
+  const txt={kecil:['Peredaran Darah Kecil (pulmonal)','<b>Bilik kanan → arteri paru-paru → paru-paru → vena paru-paru → serambi kiri.</b><br>Di paru-paru, darah melepas CO₂ dan mengikat O₂, sehingga darah yang kembali ke jantung kaya oksigen.'],
+   besar:['Peredaran Darah Besar (sistemik)','<b>Bilik kiri → aorta → seluruh tubuh → vena kava → serambi kanan.</b><br>Darah mengantar O₂ & sari makanan ke sel-sel tubuh dan membawa kembali CO₂ & zat sisa.'],
+   ganda:['Peredaran Darah Ganda','Dalam satu siklus, darah melewati jantung <b>dua kali</b>: sekali lewat peredaran kecil, sekali lewat peredaran besar. Disebut <b>tertutup</b> karena darah selalu berada di dalam pembuluh.']}[mode];
+  $('#heartInfo').innerHTML=`<h3>${txt[0]}</h3><p>${txt[1]}</p>`});
+const BEATS=[[75,1],[120,1.6],[60,.8]];let bi=0;
+$('#beatBtn').onclick=()=>{bi=(bi+1)%BEATS.length;speed=BEATS[bi][1];$('#beatBtn').textContent=`💓 Detak: ${BEATS[bi][0]}/menit${bi===1?' (setelah olahraga)':bi===2?' (tidur)':''}`;if(beatTw){beatTw.kill();beatTw=null}stopFlow();startFlow()};
+
+/* circulation order game */
+const CIRC=['Bilik kiri','Aorta','Arteri & kapiler di seluruh tubuh','Vena kava','Serambi kanan'];
+function dealCirc(){const ul=$('#circOrder');ul.innerHTML='';let s;do{s=shuffle(CIRC)}while(s.join()===CIRC.join());s.forEach(t=>{const li=document.createElement('li');li.innerHTML=`<div class="chip" style="flex:1">${t}</div>`;li.dataset.t=t;ul.appendChild(li)});$('#circRes').textContent=''}
+if(window.Sortable)new Sortable($('#circOrder'),{animation:150});
+$('#circCheck').onclick=()=>{const li=$$('#circOrder li');let ok=0;li.forEach((l,i)=>{const g=l.dataset.t===CIRC[i];l.firstChild.classList.toggle('ok',g);l.firstChild.classList.toggle('no',!g);ok+=g});
+  $('#circRes').innerHTML=ok===CIRC.length?'<span style="color:var(--ok)">Tepat! Itulah peredaran darah besar 🎉</span>':`Benar ${ok} dari ${CIRC.length} posisi. Coba lagi!`;if(ok===CIRC.length)party()};
+$('#circReset').onclick=dealCirc;dealCirc();
+
+/* ---------- blood transfusion ---------- */
+const ANTI={A:['B'],B:['A'],AB:[],O:['A','B']},ANTIGEN={A:['A'],B:['B'],AB:['A','B'],O:[]};
+let dn=null,rc=null;
+['donor','recip'].forEach(id=>['A','B','AB','O'].forEach(g=>{const b=document.createElement('button');b.textContent=g;b.onclick=()=>{$$('#'+id+' button').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');if(id==='donor')dn=g;else rc=g;judge()};$('#'+id).appendChild(b)}));
+function judge(){if(!dn||!rc)return;const v=$('#verdict');v.style.display='block';
+  const clash=ANTIGEN[dn].filter(a=>ANTI[rc].includes(a));
+  const ag=ANTIGEN[dn].length?'antigen '+ANTIGEN[dn].join(' & '):'tidak ada antigen';
+  const ab=ANTI[rc].length?'anti-'+ANTI[rc].join(' & anti-'):'tidak ada antibodi';
+  if(!clash.length){v.className='verdict ok';v.innerHTML=`✅ <b>Aman (cocok).</b> Eritrosit pendonor ${dn} memiliki ${ag}; plasma penerima ${rc} memiliki ${ab}. Tidak ada yang saling bertemu, jadi darah tidak menggumpal.${dn==='O'?' Golongan O disebut <b>donor universal</b>.':''}${rc==='AB'?' Golongan AB disebut <b>resipien universal</b>.':''}`}
+  else{v.className='verdict no';v.innerHTML=`❌ <b>Tidak cocok: terjadi aglutinasi (penggumpalan).</b> Eritrosit pendonor ${dn} membawa antigen ${clash.join(' & ')}, sedangkan plasma penerima ${rc} memiliki anti-${clash.join(' & anti-')}. Antibodi menyerang eritrosit pendonor sehingga darah menggumpal.`}
+  if(window.gsap)gsap.from(v,{y:8,opacity:0,duration:.3})}
+
+/* ---------- quiz ---------- */
+const QZ=[
+ ['Urutan saluran pencernaan yang benar adalah…',['Mulut → kerongkongan → lambung → usus halus → usus besar → anus','Mulut → lambung → kerongkongan → usus halus → usus besar → anus','Mulut → kerongkongan → usus halus → lambung → usus besar → anus','Mulut → kerongkongan → lambung → usus besar → usus halus → anus'],'Makanan bergerak berurutan: mulut, kerongkongan, lambung, usus halus, usus besar, lalu anus.'],
+ ['Makanan didorong dari kerongkongan ke lambung oleh…',['Gerak peristaltik','Gaya gravitasi','Enzim ptialin','Asam klorida'],'Gerak peristaltik adalah gerak otot berirama yang mendorong bolus, bukan gravitasi.'],
+ ['Enzim ptialin mengubah…',['Amilum menjadi maltosa','Protein menjadi pepton','Lemak menjadi asam lemak','Kaseinogen menjadi kasein'],'Ptialin (amilase ludah) mengubah amilum menjadi maltosa.'],
+ ['Fungsi HCl (asam klorida) di lambung adalah…',['Membunuh kuman dan mengaktifkan pepsinogen menjadi pepsin','Mengemulsikan lemak','Menyerap sari makanan','Menghasilkan vitamin K'],'HCl membunuh kuman dan mengubah pepsinogen menjadi pepsin yang aktif.'],
+ ['Bagian usus halus yang memiliki vili untuk penyerapan sari makanan adalah…',['Ileum','Duodenum','Jejunum','Kolon'],'Ileum (usus penyerapan) memiliki jonjot usus (vili) yang memperluas permukaan penyerapan.'],
+ ['Pernyataan yang benar tentang empedu adalah…',['Bukan enzim, tetapi mengemulsikan lemak','Enzim yang mengubah lemak menjadi gliserol','Dihasilkan oleh pankreas','Disimpan di lambung'],'Empedu dihasilkan hati, disimpan di kandung empedu, dan bukan enzim; fungsinya mengemulsikan lemak.'],
+ ['Bakteri E. coli di usus besar berperan…',['Membusukkan sisa makanan dan menghasilkan vitamin K','Mencerna protein menjadi asam amino','Membunuh kuman penyakit','Menghasilkan insulin'],'E. coli membusukkan sisa makanan dan menghasilkan vitamin K.'],
+ ['Sulit buang air besar karena kurang serat dan air minum disebut…',['Konstipasi','Diare','Gastritis','Apendisitis'],'Konstipasi (sembelit) terjadi karena kurang serat dan air.'],
+ ['Komponen darah yang berperan dalam pembekuan darah adalah…',['Trombosit','Eritrosit','Leukosit','Plasma'],'Trombosit (keping darah) berperan dalam pembekuan darah saat luka.'],
+ ['Ruang jantung yang dindingnya paling tebal adalah…',['Bilik kiri','Bilik kanan','Serambi kiri','Serambi kanan'],'Bilik kiri memompa darah ke seluruh tubuh sehingga dindingnya paling tebal.'],
+ ['Peredaran darah kecil dimulai dari…',['Bilik kanan menuju paru-paru','Bilik kiri menuju seluruh tubuh','Serambi kanan menuju paru-paru','Paru-paru menuju bilik kiri'],'Peredaran kecil: bilik kanan → paru-paru → serambi kiri.'],
+ ['Pembuluh darah yang memiliki katup di sepanjang pembuluhnya adalah…',['Vena','Arteri','Kapiler','Aorta'],'Vena berdinding tipis dan memiliki katup agar darah tidak berbalik arah.'],
+ ['Golongan darah yang disebut donor universal adalah…',['O','AB','A','B'],'Golongan O tidak memiliki antigen pada eritrositnya, sehingga dapat mendonor ke semua golongan.'],
+ ['Seseorang bergolongan darah B memiliki antibodi…',['Anti-A','Anti-B','Anti-A dan anti-B','Tidak ada antibodi'],'Golongan B memiliki antigen B di eritrosit dan antibodi anti-A di plasma.'],
+ ['Kekurangan sel darah merah atau hemoglobin sehingga tubuh lemas dan pucat disebut…',['Anemia','Hipertensi','Leukemia','Hemofilia'],'Anemia adalah kekurangan eritrosit/hemoglobin sehingga pengangkutan oksigen berkurang.']
+];
+let qOrder,qi,qRes;
+function qStart(){qOrder=shuffle(QZ.map((_,i)=>i));qi=0;qRes=[];qShow()}
+function qShow(){const box=$('#quizBox');
+  if(qi>=qOrder.length){const sc=qRes.filter(Boolean).length,n=Math.round(sc/QZ.length*100);const best=Math.max(store.get('best',0),n);store.set('best',best);
+    box.innerHTML=`<div style="text-align:center"><div class="eyebrow">Skor kamu</div><div class="score" style="color:${n>=75?'var(--ok)':'var(--darah)'}">${n}</div><p>Benar ${sc} dari ${QZ.length} soal · Skor terbaik: ${best}</p><p>${n>=90?'Luar biasa! Kamu menguasai materi ini 🏆':n>=75?'Bagus! Tinggal sedikit lagi menuju sempurna 💪':'Ayo ulangi bagian materi yang masih keliru, lalu coba lagi 📚'}</p><div class="row" style="justify-content:center"><button class="btn c" id="qAgain">Ulangi kuis</button><button class="btn ghost" data-go="refleksi">Ke refleksi →</button></div></div>`;
+    $('#qAgain').onclick=qStart;if(n>=75)party({particleCount:200,spread:100});return}
+  const q=QZ[qOrder[qi]],opts=shuffle(q[1].map((t,i)=>[t,i===0]));
+  box.innerHTML=`<div class="q-top"><span class="eyebrow">Soal ${qi+1} dari ${QZ.length}</span><div class="dots">${qOrder.map((_,i)=>`<i class="${i<qRes.length?(qRes[i]?'ok':'no'):i===qi?'cur':''}"></i>`).join('')}</div></div>
+  <h3 style="margin-top:12px;font-size:1.3rem">${q[0]}</h3><div class="q-opts">${opts.map((o,i)=>`<button data-i="${i}">${String.fromCharCode(65+i)}. ${o[0]}</button>`).join('')}</div>
+  <div class="expl" id="expl"></div><div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn" id="qNext" style="display:none">${qi===qOrder.length-1?'Lihat skor':'Soal berikutnya →'}</button></div>`;
+  $$('.q-opts button',box).forEach(b=>b.onclick=()=>{const ok=opts[b.dataset.i][1];qRes.push(ok);
+    $$('.q-opts button',box).forEach((x,i)=>{x.disabled=true;if(opts[i][1])x.classList.add('ok')});if(!ok)b.classList.add('no');
+    const e=$('#expl');e.style.display='block';e.innerHTML=(ok?'<b style="color:var(--ok)">Benar!</b> ':'<b style="color:var(--bad)">Kurang tepat.</b> ')+q[2];
+    $('#qNext').style.display='';if(ok)party({particleCount:40,spread:50})});
+  $('#qNext').onclick=()=>{qi++;qShow()};
+}
+qStart();
+
+/* ---------- reflection ---------- */
+const RF=['Mengapa makanan perlu dicerna secara mekanik dan kimiawi sebelum diserap tubuh?','Jelaskan perjalanan darah pada peredaran darah kecil dan peredaran darah besar!','Apa yang terjadi jika seseorang kekurangan sel darah merah (anemia)?','Sebutkan 3 kebiasaan sehari-hari yang dapat menjaga kesehatan sistem pencernaan dan peredaran darahmu!'];
+const ans=store.get('refl',{});
+RF.forEach((q,i)=>{const c=document.createElement('div');c.className='card';c.innerHTML=`<label for="rf${i}"><b>${i+1}. ${q}</b></label><textarea id="rf${i}" placeholder="Tulis jawabanmu di sini…"></textarea>`;$('#refl').appendChild(c);
+  const ta=$('textarea',c);ta.value=ans[i]||'';ta.oninput=()=>{ans[i]=ta.value;store.set('refl',ans)}});
+$('#copyRefl').onclick=async()=>{const t=RF.map((q,i)=>`${i+1}. ${q}\nJawaban: ${ans[i]||'-'}`).join('\n\n');
+  try{await navigator.clipboard.writeText(t);$('#copyMsg').textContent='Tersalin ✓'}catch(e){$('#copyMsg').textContent='Gagal menyalin, salin manual ya.'}setTimeout(()=>$('#copyMsg').textContent='',2500)};
+
+/* ---------- start ---------- */
+const startId=(location.hash.slice(1)&&$('#'+CSS.escape(location.hash.slice(1))))?location.hash.slice(1):store.get('page','beranda');
+go(pages.some(p=>p.id===startId)?startId:'beranda');
+</script>
+</body>
+</html>
